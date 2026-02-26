@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Click Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game">
+    <h1>🎮 Mini Click Game</h1>
+    <p>คะแนนของคุณ</p>
+    <h2 id="score">0</h2>
+
+    <button onclick="clickGame()">คลิก!</button>
+
+    <div class="shop">
+        <h3>ร้านค้า</h3>
+        <button onclick="buyUpgrade()">อัปเกรด (+1/คลิก) ราคา 10 คะแนน</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#222, #555);
+    color: white;
+    text-align: center;
+}
+
+.game {
+    background: #111;
+    padding: 20px;
+    width: 300px;
+    margin: 100px auto;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+}
+let score = 0;
+let clickPower = 1;
+
+function clickGame() {
+    score += clickPower;
+    document.getElementById("score").innerText = score;
+}
+
+function buyUpgrade() {
+    if (score >= 10) {
+        score -= 10;
+        clickPower += 1;
+        document.getElementById("score").innerText = score;
+        alert("อัปเกรดสำเร็จ! คลิกแรงขึ้นแล้ว 💪");
+    } else {
+        alert("คะแนนไม่พอ ❌");
+    }
+}
